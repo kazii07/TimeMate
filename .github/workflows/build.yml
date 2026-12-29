@@ -26,6 +26,12 @@ jobs:
           sudo mkdir -p /home/runner/.config/.android
           sudo chown -R $(whoami) /home/runner/.config
           cd "$(dirname "$(find project -name gradlew | head -1)")"
+          cat > local.properties <<EOF
+          FIREBASE_API_KEY=AIzaSyC5cOJ-nymayP_fBksBz2Dgjd9Uo2VSQe4
+          FIREBASE_APPLICATION_ID=1:591023170059:android:9bc305faafde6251275d0e
+          FIREBASE_PROJECT_ID=timemate-1b267
+          GOOGLE_WEB_CLIENT_ID=591023170059-29jcb7l4evutffg9a59saot8ng26regu.apps.googleusercontent.com
+          EOF
           chmod +x gradlew
           ./gradlew assembleDebug
 
