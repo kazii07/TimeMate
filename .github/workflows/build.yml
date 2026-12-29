@@ -21,11 +21,12 @@ jobs:
       - name: Accept Android licenses
         run: yes | sudo $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Prepare android folder
-        run: mkdir -p $HOME/.android && chmod -R 777 $HOME/.android
-
       - name: Build debug APK
+        env:
+          ANDROID_USER_HOME: ${{ github.workspace }}/.android
+          ANDROID_SDK_HOME: ${{ github.workspace }}/.android
         run: |
+          mkdir -p "$ANDROID_USER_HOME"
           cd "$(dirname "$(find project -name gradlew | head -1)")"
           chmod +x gradlew
           ./gradlew assembleDebug
