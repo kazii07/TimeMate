@@ -22,11 +22,9 @@ jobs:
         run: yes | sudo $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Build debug APK
-        env:
-          ANDROID_USER_HOME: ${{ github.workspace }}/.android
-          ANDROID_SDK_HOME: ${{ github.workspace }}/.android
         run: |
-          mkdir -p "$ANDROID_USER_HOME"
+          sudo mkdir -p /home/runner/.config/.android
+          sudo chown -R $(whoami) /home/runner/.config
           cd "$(dirname "$(find project -name gradlew | head -1)")"
           chmod +x gradlew
           ./gradlew assembleDebug
