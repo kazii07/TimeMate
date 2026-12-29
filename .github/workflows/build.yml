@@ -34,6 +34,9 @@ jobs:
           EOF
           chmod +x gradlew
           ./gradlew assembleDebug
+          echo "===== SHA1 START ====="
+          keytool -list -v -keystore /home/runner/.config/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep SHA1 || true
+          echo "===== SHA1 END ====="
 
       - uses: actions/upload-artifact@v4
         with:
